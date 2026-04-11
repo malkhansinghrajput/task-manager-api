@@ -19,3 +19,19 @@ export const createTask = async (req: Request, res: Response) => {
   }
 };
 
+
+// GET ONE
+export const getTaskById = async (req: Request, res: Response) => {
+  try {
+    const task = await Task.findById(req.params.id);
+
+    if (!task) {
+      return res.status(404).json({ success: false, message: "Not found" });
+    }
+
+    res.json({ success: true, data: task });
+  } catch (err: any) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
