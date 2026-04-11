@@ -35,3 +35,25 @@ export const getTaskById = async (req: Request, res: Response) => {
   }
 };
 
+// UPDATE
+export const updateTask = async (req: Request, res: Response) => {
+  try {
+    const task = await Task.findByIdAndUpdate(req.params.id, req.body, {
+      new: true
+    });
+
+    res.json({ success: true, data: task });
+  } catch (err: any) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// DELETE
+export const deleteTask = async (req: Request, res: Response) => {
+  try {
+    await Task.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: "Deleted" });
+  } catch (err: any) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
