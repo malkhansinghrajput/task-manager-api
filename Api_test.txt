@@ -184,3 +184,61 @@ Response :{
 }
 =========================================================================
 =========================================================================
+GET ALL tasks Using Filter API  URL :http://localhost:5000/api/tasks?page=1&limit=3
+METHOD : GET
+Req Format : JSON
+--------------------------------------------------------------
+Req Data : /api/tasks?page=1&limit=3
+------------------------------------------------------
+Response :{
+    "success": true,
+    "data": [
+        {
+            "_id": "69da37521b93347839a36ade",
+            "title": "Learn Node.js",
+            "description": "Complete backend basics",
+            "status": "todo",
+            "priority": "high",
+            "dueDate": "2026-12-31T00:00:00.000Z",
+            "tags": [
+                "backend",
+                "study"
+            ],
+            "createdAt": "2026-04-11T11:58:10.369Z",
+            "updatedAt": "2026-04-11T11:58:10.369Z",
+            "__v": 0
+        },
+        {
+            "_id": "69da37911b93347839a36adf",
+            "title": "Learn React.js",
+            "description": "Complete backend basics",
+            "status": "done",
+            "priority": "low",
+            "dueDate": "2026-12-31T00:00:00.000Z",
+            "tags": [
+                "frontend",
+                "study"
+            ],
+            "createdAt": "2026-04-11T11:59:13.643Z",
+            "updatedAt": "2026-04-11T11:59:13.643Z",
+            "__v": 0
+        },
+        {
+            "_id": "69da38041b93347839a36ae1",
+            "title": "Learn Express.js",
+            "description": "Complete backend basics",
+            "status": "in-progress",
+            "priority": "medium",
+            "dueDate": "2026-12-31T00:00:00.000Z",
+            "tags": [
+                "framwork",
+                "study"
+            ],
+            "createdAt": "2026-04-11T12:01:08.877Z",
+            "updatedAt": "2026-04-11T12:01:08.877Z",
+            "__v": 0
+        }
+    ]
+}
+=========================================================================
+=========================================================================
