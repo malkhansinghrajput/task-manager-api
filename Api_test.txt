@@ -102,10 +102,7 @@ Response : {
 METHOD : GET
 Req Format : JSON
 --------------------------------------------------------------
-Req Data : {
-  "status": "in-progress",
-  "priority": "medium"
-}
+Req Data :http://localhost:5000/api/tasks
 ------------------------------------------------------
 Response : {
     "success": true,
@@ -153,6 +150,34 @@ Response : {
             ],
             "createdAt": "2026-04-11T12:01:08.877Z",
             "updatedAt": "2026-04-11T12:01:08.877Z",
+            "__v": 0
+        }
+    ]
+}
+=========================================================================
+=========================================================================
+ GET ALL tasks Using Filter API  URL :http://localhost:5000/api/tasks?status=todo
+METHOD : GET
+Req Format : JSON
+--------------------------------------------------------------
+Req Data : /api/tasks?status=todo
+------------------------------------------------------
+Response :{
+    "success": true,
+    "data": [
+        {
+            "_id": "69da37521b93347839a36ade",
+            "title": "Learn Node.js",
+            "description": "Complete backend basics",
+            "status": "todo",
+            "priority": "high",
+            "dueDate": "2026-12-31T00:00:00.000Z",
+            "tags": [
+                "backend",
+                "study"
+            ],
+            "createdAt": "2026-04-11T11:58:10.369Z",
+            "updatedAt": "2026-04-11T11:58:10.369Z",
             "__v": 0
         }
     ]

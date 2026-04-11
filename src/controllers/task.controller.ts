@@ -22,7 +22,7 @@ export const createTask = async (req: Request, res: Response) => {
 // GET ALL (FILTER + PAGINATION)
 export const getTasks = async (req: Request, res: Response) => {
   try {
-    const { status, priority, tags, dueBefore, page = 1, limit = 10 } = req.query;
+    const { status, tags, priority, dueBefore, page = 1, limit = 10 } = req.query;
 
     const query: any = {};
 
