@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   createTask,
+  getTasks,
   getTaskById,
   updateTask,
   deleteTask
@@ -9,6 +10,7 @@ import {
 const router = Router();
 
 router.post("/", createTask);
+router.get("/", getTasks);
 router.get("/:id", getTaskById);
 router.patch("/:id", updateTask);
 router.delete("/:id", deleteTask);

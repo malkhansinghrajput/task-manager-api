@@ -19,6 +19,28 @@ export const createTask = async (req: Request, res: Response) => {
   }
 };
 
+// GET ALL (FILTER + PAGINATION)
+export const getTasks = async (req: Request, res: Response) => {
+  try {
+    const { status, priority, tags, dueBefore, page = 1, limit = 10 } = req.query;
+
+    const query: any = {};
+
+    if (status) query.status = status;
+    if (priority) query.priority = priority;
+    if (tags) query.tags = tags;
+    if (dueBefore) query.dueDate = { $lt: new Date(dueBefore as string) };
+
+    const tasks = await Task.find(query)
+      .limit(Number(limit))
+      .skip((Number(page) - 1) * Number(limit))
+      .lean();
+
+    res.json({ success: true, data: tasks });
+  } catch (err: any) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+}
 
 // GET ONE
 export const getTaskById = async (req: Request, res: Response) => {
